@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedBlock - Sistema de Turnos Médicos con Blockchain</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Panel principal -->
+    <div class="main-container">
+        <header>
+            <div class="header-content">
+                <div class="clinic-info">
+                    <h1>MedBlock Clinic</h1>
+                    <p class="subtitle">Sistema Seguro de Turnos Médicos con Tecnología Blockchain</p>
+                </div>
+                <div class="clinic-status">
+                    <div class="status-indicator">
+                        <span class="status-dot"></span>
+                        <span>Sistema Activo</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+        
+        <!-- Panel de información del paciente -->
+        <div class="patient-dashboard">
+            <div class="dashboard-card">
+                <h3>Información del Paciente</h3>
+                <div class="patient-info">
+                    <div class="info-group">
+                        <label>Nombre completo:</label>
+                        <input type="text" id="patientName" placeholder="Ingrese su nombre">
+                    </div>
+                    <div class="info-group">
+                        <label>DNI:</label>
+                        <input type="text" id="patientDNI" placeholder="Número de documento">
+                    </div>
+                    <div class="info-group">
+                        <label>Teléfono:</label>
+                        <input type="tel" id="patientPhone" placeholder="Número de contacto">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="dashboard-card">
+                <h3>Solicitar Turno</h3>
+                <div class="appointment-form">
+                    <div class="form-group">
+                        <label for="specialty">Especialidad médica:</label>
+                        <select id="specialty">
+                            <option value="">Seleccione especialidad</option>
+                            <option value="clinica">Clínica Médica</option>
+                            <option value="pediatria">Pediatría</option>
+                            <option value="cardiologia">Cardiología</option>
+                            <option value="traumatologia">Traumatología</option>
+                            <option value="ginecologia">Ginecología</option>
+                            <option value="dermatologia">Dermatología</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="appointmentDate">Fecha preferida:</label>
+                        <input type="date" id="appointmentDate">
+                    </div>
+                    <div class="form-group">
+                        <label for="appointmentTime">Horario preferido:</label>
+                        <select id="appointmentTime">
+                            <option value="">Seleccione horario</option>
+                            <option value="08:00">08:00 AM</option>
+                            <option value="09:00">09:00 AM</option>
+                            <option value="10:00">10:00 AM</option>
+                            <option value="11:00">11:00 AM</option>
+                            <option value="14:00">02:00 PM</option>
+                            <option value="15:00">03:00 PM</option>
+                            <option value="16:00">04:00 PM</option>
+                            <option value="17:00">05:00 PM</option>
+                        </select>
+                    </div>
+                    <button id="requestAppointment" class="btn-primary">Solicitar Turno</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Turnos activos -->
+        <div class="active-appointments">
+            <h3>Turnos Activos</h3>
+            <div class="appointments-list" id="appointmentsList">
+                <div class="empty-appointments">
+                    <p>No hay turnos activos</p>
+                    <small>Solicite su primer turno médico</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- Blockchain de turnos médicos -->
+        <div class="blockchain-section">
+            <div class="section-header">
+                <h3>Blockchain de Turnos Médicos</h3>
+                <p>Cada 3 turnos se registra un resumen de forma segura e inmutable en la blockchain</p>
+            </div>
+            
+            <div class="controls">
+                <div class="form-group">
+                    <label for="blockIndex">Índice del registro a modificar:</label>
+                    <input type="number" id="blockIndex" min="1" placeholder="Número del bloque">
+                    <label for="newBlockData">Nuevos datos médicos:</label>
+                    <textarea id="newBlockData" rows="2" placeholder="Nuevos datos del registro médico..."></textarea>
+                    <button id="modifyBlock" class="btn-warning">Modificar Registro</button>
+                </div>
+            </div>
+            
+            <div class="blockchain-container" id="blockchain">
+                <div class="empty-state">
+                    <h3>No hay registros médicos en la cadena</h3>
+                    <p>Los bloques se agregarán automáticamente cada 3 turnos solicitados</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chatbot Flotante -->
+    <div id="chatbot-widget">
+        <div class="chatbot-header">
+            <h3>Asistente Blockchain</h3>
+            <div class="chatbot-controls">
+                <button id="conversations-btn" title="Gestionar conversaciones">💬</button>
+                <button id="minimize-chat">−</button>
+                <button id="close-chat">×</button>
+            </div>
+        </div>
+        
+        <!-- Panel de gestión de conversaciones -->
+        <div id="conversations-panel" class="hidden">
+            <div class="conversations-header">
+                <h4>Mis Conversaciones</h4>
+                <button id="new-conversation" class="new-conv-btn">+ Nueva</button>
+            </div>
+            <div class="conversations-list" id="conversations-list">
+                <!-- Las conversaciones se cargarán aquí dinámicamente -->
+            </div>
+        </div>
+        
+        <div class="quick-questions">
+            <button class="quick-question" data-question="¿Qué es blockchain?">¿Qué es blockchain?</button>
+            <button class="quick-question" data-question="¿Por qué es seguro blockchain?">¿Por qué es seguro?</button>
+            <button class="quick-question" data-question="¿Cómo funciona blockchain?">¿Cómo funciona?</button>
+            <button class="quick-question" data-question="¿Qué es un hash?">¿Qué es un hash?</button>
+        </div>
+        
+        <div class="chatbot-messages" id="chat-messages">
+            <div class="message bot-message">
+                ¡Hola! Soy tu asistente de blockchain. Puedo ayudarte a entender cómo funcionan las cadenas de bloques, los hashes y cómo crear y conectar nodos. ¿En qué puedo ayudarte?
+            </div>
+        </div>
+        
+        <div class="chatbot-input">
+            <input type="text" id="user-input" placeholder="Escribe tu pregunta sobre blockchain...">
+            <button id="send-btn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="22" y1="2" x2="11" y2="13"></line>
+                    <polygon points="22,2 15,22 11,13 2,9"></polygon>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <div id="chatbot-toggle">
+        <span>💬</span>
+    </div>
+
+    <script src="blockchain.js"></script>
+    <script src="chatbot.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
